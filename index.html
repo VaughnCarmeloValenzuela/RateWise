@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RateWise - Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+<header class="header">
+    <div class="header-content">
+        <div class="logo">
+            <img src="Images/ratewise.png" width="30" alt="Logo"> RateWise
+        </div>
+        <nav>
+            <a href="home.html">About</a>
+            <a href="home.html">Home</a>
+        </nav>
+    </div>
+</header>
+
+<main class="login-main">
+    <div class="login-card">
+        <h1>Log in to your account</h1>
+        <p>Join thousands of users reviewing mobile phones</p>
+        <form id="loginForm">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required><br><br>
+            <button type="submit" class="btn-primary">Log In</button>
+        </form>
+        <p id="error" class="error-msg"></p>
+    </div>
+</main>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    if (!email || !password) {
+        document.getElementById('error').textContent = "Please enter valid credentials.";
+        return;
+    }
+
+    let role = email === "admin@ratewise.com" ? "admin" : "user";
+
+    localStorage.setItem("loggedIn", "true");
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("role", role);
+    window.location.href = "dashboard.html";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - RateWise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="admin-container">
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="Images/ratewise.png" width="30" alt="Logo"> RateWise Admin
+            </div>
+            <button onclick="logout()" class="btn-secondary">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <h1>Manage Reviews</h1>
+
+        <section>
+            <h2>Add / Edit Review</h2>
+            <form id="reviewForm" class="admin-form">
+                <input type="hidden" id="editIndex">
+                <input type="text" id="product" placeholder="Phone Model" required>
+                <input type="number" min="1" max="5" id="rating" placeholder="Rating (1–5)" required>
+                <input type="text" id="user" placeholder="Reviewer Email" required>
+                <textarea id="reviewText" placeholder="Review text" required></textarea>
+                <label>
+                    <input type="checkbox" id="verified"> Verified Review
+                </label>
+                <button class="btn-primary" type="submit">Save Review</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>All Reviews</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Rating</th>
+                        <th>Reviewer</th>
+                        <th>Verified</th>
+                        <th>Review</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="reviewTable"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

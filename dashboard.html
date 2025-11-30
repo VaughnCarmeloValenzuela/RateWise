@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RateWise - Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="header">
+    <div class="header-content">
+        <div class="logo">
+            <img src="Images/ratewise.png" width="30" alt="Logo"> RateWise
+        </div>
+        <nav id="navLinks">
+            <a href="review-form.html">Write a Review</a>
+        </nav>
+        <div class="header-actions">
+            <input type="text" id="headerSearch" placeholder="Search phones...">
+            <button id="logoutBtn" class="btn-secondary">Log Out</button>
+        </div>
+    </div>
+</header>
+
+<main class="dashboard-main">
+    <section class="hero">
+        <h1>Discover Insights from Mobile Phone Reviews</h1>
+        <p>Read honest reviews and make informed decisions</p>
+    </section>
+
+    <section class="search-filter">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search for a phone (e.g., iPhone 15)">
+            <select id="ratingFilter">
+                <option value="">All Ratings</option>
+                <option value="1">1 Star</option>
+                <option value="2">2 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="5">5 Stars</option>
+            </select>
+            <select id="brandFilter">
+                <option value="">All Brands</option>
+                <option value="Apple">Apple</option>
+                <option value="Samsung">Samsung</option>
+                <option value="Xiaomi">Xiaomi</option>
+                <option value="Oppo">Oppo</option>
+                <option value="Vivo">Vivo</option>
+                <option value="Realme">Realme</option>
+            </select>
+            <button id="searchBtn" class="btn-primary">Search</button>
+            <button id="clearBtn" class="btn-outline">Clear</button>
+            <button id="exportBtn" class="btn-primary">Export CSV</button>
+        </div>
+    </section>
+
+    <section class="insights">
+        <div class="insight-cards">
+            <div class="card">
+                <h3>Average Rating</h3>
+                <div class="rating-display">
+                    <span id="avgRating">--</span> <i class="fas fa-star"></i>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Total Reviews</h3>
+                <p id="totalReviews">--</p>
+            </div>
+            <div class="card">
+                <h3>Feedback</h3>
+                <p id="sentiment">Positive: -- | Negative: --</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="chart-section">
+    <h2>Insights</h2>
+    <div class="charts-wrapper">
+        <div class="chart-card">
+            <h3>Rating Distribution</h3>
+            <canvas id="ratingChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3>Brand Review Distribution</h3>
+            <canvas id="brandChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<section class="top-brands-section">
+    <h2>Top 5 Brands</h2>
+    <div class="top-brands-cards" id="topBrandsContainer">
+        <!-- Dynamic top 5 brand cards will appear here -->
+    </div>
+</section>
+
+
+
+    <section class="reviews-section">
+        <h2>Recent Reviews</h2>
+        <div id="reviewsList" class="reviews-grid"></div>
+        <button id="loadMoreBtn" class="btn-outline">Load More Reviews</button>
+    </section>
+
+    <div id="writeReviewModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>Write a Review</h2>
+        
+        <form id="reviewFormModal" class="write-review-form">
+            <label for="productModal">Product Name</label>
+            <input type="text" id="productModal" required>
+            
+            <label>Rating</label>
+            <div id="starRatingModal" class="star-select">
+                <span data-value="1">★</span>
+                <span data-value="2">★</span>
+                <span data-value="3">★</span>
+                <span data-value="4">★</span>
+                <span data-value="5">★</span>
+            </div>
+            
+            <label for="reviewTextModal">Your Review</label>
+            <textarea id="reviewTextModal" placeholder="Write your review here..." required></textarea>
+            
+            <button type="submit" class="btn-submit-review">Submit</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// Update the navigation link to open modal
+document.getElementById('navLinks').innerHTML = `
+    <a id="openReviewModal">Write a Review</a>
+`;
+
+// Modal functionality
+const modal = document.getElementById('writeReviewModal');
+const openModalBtn = document.getElementById('openReviewModal');
+const closeModalBtn = document.querySelector('.close-modal');
+
+openModalBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    modal.style.display = 'block';
+});
+
+closeModalBtn.addEventListener('click', function() {
+    modal.style.display = 'none';
+});
+
+// Close modal when clicking outside
+window.addEventListener('click', function(e) {
+    if (e.target === modal) {
+        modal.style.display = 'none';
+    }
+});
+
+// Review form modal functionality
+let selectedRatingModal = 0;
+
+// Star rating interaction for modal
+const starsModal = document.querySelectorAll('#starRatingModal span');
+starsModal.forEach(star => {
+    star.addEventListener('click', function() {
+        selectedRatingModal = parseInt(this.getAttribute('data-value'));
+        starsModal.forEach(s => s.classList.remove('active'));
+        for (let i = 0; i < selectedRatingModal; i++) starsModal[i].classList.add('active');
+    });
+});
+
+// Submit review from modal
+document.getElementById('reviewFormModal').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    if (selectedRatingModal === 0) {
+        alert("Please select a rating.");
+        return;
+    }
+    
+    const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+    const newReview = {
+        id: reviews.length + 1,
+        product: document.getElementById('productModal').value,
+        reviewer: localStorage.getItem('userEmail') || 'Anonymous',
+        rating: selectedRatingModal,
+        verified: true,
+        review: document.getElementById('reviewTextModal').value,
+        date: new Date().toLocaleDateString()
+    };
+    
+    reviews.push(newReview);
+    localStorage.setItem('reviews', JSON.stringify(reviews));
+    
+    // Show success message
+    const successMsg = document.createElement('div');
+    successMsg.className = 'success-message';
+    successMsg.textContent = 'Review submitted successfully!';
+    modal.querySelector('.write-review-form').appendChild(successMsg);
+    
+    // Reset form and close modal after delay
+    setTimeout(() => {
+        this.reset();
+        selectedRatingModal = 0;
+        starsModal.forEach(s => s.classList.remove('active'));
+        successMsg.remove();
+        modal.style.display = 'none';
+        
+        // Refresh dashboard to show new review
+        if (window.location.pathname === '/dashboard.html' || window.location.pathname === '/dashboard/index.html') {
+            location.reload();
+        }
+    }, 2000);
+});
+</script>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2025 RateWise.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script>
+if (localStorage.getItem("role") === "admin") {
+    document.getElementById("navLinks").innerHTML += `<a href="admin.html">Admin Panel</a>`;
+}
+</script>
+</body>
+</html>
