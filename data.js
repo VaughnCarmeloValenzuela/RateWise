@@ -9,21 +9,21 @@ const phones = {
   "Google": ["Pixel 8", "Pixel 7a"]
 };
 
-const reviewers = ["John", "Emma", "Olivia", "Jane", "Liam", "Noah", "Alex", "Sophia", "Mason", "Isabella",
+const reviewers = ["Darylle", "Emma", "Olivia", "Jane", "Liam", "Noah", "Alex", "Sophia", "Mason", "Isabella",
                    "Ethan", "Ava", "Lucas", "Mia", "Benjamin", "Charlotte", "Daniel", "Amelia", "Henry", "Harper"];
 
 function randomDate(start, end) {
   const date = new Date(+start + Math.random() * (end - start));
-  return date.toISOString().split('T')[0]; // YYYY-MM-DD
+  return date.toISOString().split('T')[0];
 }
 
 let reviews = [];
 
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i < 1167; i++) {
   const brand = brands[Math.floor(Math.random() * brands.length)];
   const phoneList = phones[brand];
   const phone = phoneList[Math.floor(Math.random() * phoneList.length)];
-  const rating = Math.floor(Math.random() * 5) + 1; // 1-5
+  const rating = Math.floor(Math.random() * 5) + 1;
   const review = `This is a review for ${phone} with rating ${rating}.`;
   const reviewer = reviewers[Math.floor(Math.random() * reviewers.length)] + " " + Math.floor(Math.random()*1000);
   const date = randomDate(new Date(2023,0,1), new Date());
@@ -31,6 +31,5 @@ for (let i = 0; i < 10; i++) {
   reviews.push({product: phone, brand, rating, review, reviewer, date});
 }
 
-// Save to localStorage so dashboard.js can use it
 localStorage.setItem("reviews", JSON.stringify(reviews));
-console.log("1167 reviews loaded!", reviews);
+
