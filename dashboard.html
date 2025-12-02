@@ -16,7 +16,7 @@
             <img src="Images/ratewise.png" width="30" alt="Logo"> RateWise
         </div>
         <nav id="navLinks">
-            <a href="review-form.html">Write a Review</a>
+            <a>Write a Review</a>
         </nav>
         <div class="header-actions">
             <input type="text" id="headerSearch" placeholder="Search phones...">
@@ -93,7 +93,6 @@
 <section class="top-brands-section">
     <h2>Top 5 Brands</h2>
     <div class="top-brands-cards" id="topBrandsContainer">
-        <!-- Dynamic top 5 brand cards will appear here -->
     </div>
 </section>
 
@@ -132,12 +131,10 @@
 </div>
 
 <script>
-// Update the navigation link to open modal
 document.getElementById('navLinks').innerHTML = `
     <a id="openReviewModal">Write a Review</a>
 `;
 
-// Modal functionality
 const modal = document.getElementById('writeReviewModal');
 const openModalBtn = document.getElementById('openReviewModal');
 const closeModalBtn = document.querySelector('.close-modal');
@@ -151,17 +148,14 @@ closeModalBtn.addEventListener('click', function() {
     modal.style.display = 'none';
 });
 
-// Close modal when clicking outside
 window.addEventListener('click', function(e) {
     if (e.target === modal) {
         modal.style.display = 'none';
     }
 });
 
-// Review form modal functionality
 let selectedRatingModal = 0;
 
-// Star rating interaction for modal
 const starsModal = document.querySelectorAll('#starRatingModal span');
 starsModal.forEach(star => {
     star.addEventListener('click', function() {
@@ -171,47 +165,59 @@ starsModal.forEach(star => {
     });
 });
 
-// Submit review from modal
 document.getElementById('reviewFormModal').addEventListener('submit', function(e) {
     e.preventDefault();
-    
+
     if (selectedRatingModal === 0) {
         alert("Please select a rating.");
         return;
     }
-    
+
     const reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+
+    const productName = document.getElementById('productModal').value;
+
+    // 🔥 Detect brand from product name
+    let detectedBrand = "";
+    for (const brand in phones) {
+        if (phones[brand].some(phone => phone.toLowerCase() === productName.toLowerCase())) {
+            detectedBrand = brand;
+            break;
+        }
+    }
+
+    // fallback if no match
+    if (!detectedBrand) detectedBrand = "Unknown";
+
     const newReview = {
-        id: reviews.length + 1,
-        product: document.getElementById('productModal').value,
+        id: reviews.length > 0 ? Math.max(...reviews.map(r => r.id)) + 1 : 1,
+        product: productName,
+        brand: detectedBrand,     // 🔥 FIX: brand now included
         reviewer: localStorage.getItem('userEmail') || 'Anonymous',
         rating: selectedRatingModal,
         verified: true,
         review: document.getElementById('reviewTextModal').value,
         date: new Date().toLocaleDateString()
     };
-    
-    reviews.push(newReview);
+
+    // Add to top
+    reviews.unshift(newReview);
     localStorage.setItem('reviews', JSON.stringify(reviews));
-    
-    // Show success message
+
+    // Success message
     const successMsg = document.createElement('div');
     successMsg.className = 'success-message';
     successMsg.textContent = 'Review submitted successfully!';
     modal.querySelector('.write-review-form').appendChild(successMsg);
-    
-    // Reset form and close modal after delay
+
     setTimeout(() => {
         this.reset();
         selectedRatingModal = 0;
         starsModal.forEach(s => s.classList.remove('active'));
         successMsg.remove();
         modal.style.display = 'none';
-        
-        // Refresh dashboard to show new review
-        if (window.location.pathname === '/dashboard.html' || window.location.pathname === '/dashboard/index.html') {
-            location.reload();
-        }
+
+        location.reload(); // refresh to show new review at top
     }, 2000);
 });
 </script>

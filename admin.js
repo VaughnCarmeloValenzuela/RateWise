@@ -1,4 +1,3 @@
-// Protect admin access
 if (localStorage.getItem("role") !== "admin") {
     window.location.href = "dashboard.html";
 }
@@ -10,7 +9,6 @@ function logout() {
     window.location.href = "index.html";
 }
 
-// Render reviews table
 function renderTable() {
     const table = document.getElementById("reviewTable");
     table.innerHTML = "";
@@ -32,7 +30,6 @@ function renderTable() {
     });
 }
 
-// Add / Edit review
 document.getElementById("reviewForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
@@ -65,7 +62,6 @@ document.getElementById("reviewForm").addEventListener("submit", function(e) {
     renderTable();
 });
 
-// Edit review
 function editReview(i) {
     const r = reviews[i];
     document.getElementById("product").value = r.product;
@@ -76,7 +72,6 @@ function editReview(i) {
     document.getElementById("editIndex").value = i;
 }
 
-// Delete review
 function deleteReview(i) {
     if (confirm("Are you sure you want to delete this review?")) {
         reviews.splice(i, 1);
@@ -85,5 +80,4 @@ function deleteReview(i) {
     }
 }
 
-// Initial table render
 renderTable();

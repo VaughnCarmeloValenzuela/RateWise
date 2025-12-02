@@ -207,7 +207,6 @@ HERO
     overflow: hidden;
 }
 
-/* Transparent background image */
 .hero::before {
     content: "";
     position: absolute;
@@ -218,7 +217,7 @@ HERO
     background-image: url(Images/phonebg.png);
     background-size: cover;
     background-position: center;
-    opacity: 0.5; /* adjust transparency */
+    opacity: 0.5;
     z-index: 0;
 }
 
@@ -270,7 +269,7 @@ INSIGHTS
 
 .card {
     background: #000000;
-    border: 3px solid #3E065F; /* Only purple border */
+    border: 3px solid #3E065F;
     border-radius: 10px;
     padding: 20px;
     border-radius: 8px;
@@ -288,13 +287,13 @@ CHARTS
 ---------------------------------------------------- */
 .charts-wrapper {
     display: flex;
-    gap: 20px;             /* space between charts */
-    flex-wrap: wrap;        /* wrap on smaller screens */
+    gap: 20px;             
+    flex-wrap: wrap;       
     justify-content: center; 
 }
 
 .chart-card {
-    flex: 1 1 400px;       /* grow, shrink, min width 400px */
+    flex: 1 1 400px;
     max-width: 500px;
 }
 
@@ -584,7 +583,6 @@ MODAL STYLES
     padding-bottom: 15px;
 }
 
-/* Modal form styling */
 .modal .write-review-form {
     background: transparent;
     padding: 0;
@@ -668,7 +666,6 @@ MODAL STYLES
     box-shadow: 0 4px 12px rgba(0, 182, 122, 0.3);
 }
 
-/* Success message in modal */
 .modal .success-message {
     background: #00b67a;
     color: white;
@@ -692,7 +689,6 @@ MODAL STYLES
     }
 }
 
-/* Responsive modal */
 @media (max-width: 768px) {
     .modal {
         padding: 10px;
@@ -750,17 +746,17 @@ MODAL STYLES
 
 /* ABOUT SECTION WITH BORDER ONLY */
 .about-section {
-    background: #000000; /* Keep same as site background */
+    background: #000000;
     padding: 60px 20px;
     text-align: center;
-    border: 3px solid #3E065F; /* Only purple border */
+    border: 3px solid #3E065F; 
     border-radius: 10px;
     margin: 40px auto;
     max-width: 900px;
 }
 
 .about-container h2 {
-    color: #3E065F; /* Match border for header */
+    color: #3E065F;
     font-size: 2.2rem;
     margin-bottom: 15px;
 }
@@ -787,7 +783,7 @@ MODAL STYLES
 .top-brands-section h2 {
     font-size: 2rem;
     margin-bottom: 25px;
-    color: #3E065F; /* Purple heading */
+    color: #3E065F; 
 }
 
 .top-brands-cards {

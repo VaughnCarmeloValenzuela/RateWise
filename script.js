@@ -1,10 +1,8 @@
 document.addEventListener("DOMContentLoaded", function() {
-    // Redirect if not logged in
     if (!localStorage.getItem('loggedIn')) {
         window.location.href = 'index.html';
     }
 
-    // Logout
     document.getElementById('logoutBtn').addEventListener('click', function() {
         localStorage.removeItem('loggedIn');
         localStorage.removeItem('userEmail');
@@ -12,13 +10,11 @@ document.addEventListener("DOMContentLoaded", function() {
         window.location.href = 'index.html';
     });
 
-    // Global variables
     let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
     let filteredReviews = [...reviews];
     let displayedReviews = 6;
     let ratingChart, brandChart;
 
-    // Initialize charts
     function initCharts() {
         const ratingCtx = document.getElementById('ratingChart').getContext('2d');
         ratingChart = new Chart(ratingCtx, {
@@ -47,21 +43,17 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Update dashboard
     function updateDisplay() {
-        // Rating counts
         const ratingCounts = [1,2,3,4,5].map(r => filteredReviews.filter(review => review.rating === r).length);
         ratingChart.data.datasets[0].data = ratingCounts;
         ratingChart.update();
 
-        // Brand counts
         const brandCounts = {};
         filteredReviews.forEach(r => brandCounts[r.brand] = (brandCounts[r.brand] || 0) + 1);
         brandChart.data.labels = Object.keys(brandCounts);
         brandChart.data.datasets[0].data = Object.values(brandCounts);
         brandChart.update();
 
-        // Insights
         const avg = filteredReviews.length ? (filteredReviews.reduce((sum,r)=>sum+r.rating,0)/filteredReviews.length).toFixed(1) : '--';
         document.getElementById('avgRating').textContent = avg;
         const positive = filteredReviews.filter(r => r.rating >= 4).length;
@@ -69,7 +61,6 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById('sentiment').textContent = `Positive: ${positive} | Negative: ${negative}`;
         document.getElementById('totalReviews').textContent = filteredReviews.length;
 
-        // Render reviews
         renderReviews();
     }
 
@@ -98,7 +89,6 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById('loadMoreBtn').style.display = displayedReviews >= filteredReviews.length ? 'none' : 'block';
     }
 
-    // Search & filter
     document.getElementById('searchBtn').addEventListener('click', async function() {
         const searchTerm = document.getElementById('searchInput').value.toLowerCase();
         const rating = document.getElementById('ratingFilter').value;
@@ -112,7 +102,6 @@ document.addEventListener("DOMContentLoaded", function() {
         updateDisplay();
     });
 
-    // Clear filters
     document.getElementById('clearBtn').addEventListener('click', function() {
         document.getElementById('searchInput').value = '';
         document.getElementById('ratingFilter').value = '';
@@ -122,13 +111,11 @@ document.addEventListener("DOMContentLoaded", function() {
         updateDisplay();
     });
 
-    // Load more
     document.getElementById('loadMoreBtn').addEventListener('click', function() {
         displayedReviews += 6;
         renderReviews();
     });
 
-    // Export CSV
     document.getElementById('exportBtn').addEventListener('click', function() {
         if (!reviews.length) return alert("No reviews to export.");
         let csv = "Product,Brand,Reviewer,Rating,Review,Date\n";
@@ -142,14 +129,12 @@ document.addEventListener("DOMContentLoaded", function() {
         URL.revokeObjectURL(url);
     });
 
-    // Initialize
     initCharts();
     updateDisplay();
 
     function updateTopBrands() {
     const reviews = JSON.parse(localStorage.getItem("reviews")) || [];
     
-    // Map to calculate average rating per brand
     const brandMap = {};
     reviews.forEach(r => {
         if (!brandMap[r.brand]) brandMap[r.brand] = { total: 0, count: 0 };
@@ -161,13 +146,11 @@ document.addEventListener("DOMContentLoaded", function() {
         name: brand,
         avgRating: brandMap[brand].total / brandMap[brand].count,
         reviewsCount: brandMap[brand].count,
-        logo: `Images/${brand.toLowerCase()}.png` // Optional: make sure logo exists
+        logo: `Images/${brand.toLowerCase()}.png`
     }));
 
-    // Sort by average rating, descending
     const top5 = brandArray.sort((a,b) => b.avgRating - a.avgRating).slice(0,5);
 
-    // Render top 5 brand cards
     const container = document.getElementById('topBrandsContainer');
     container.innerHTML = '';
     top5.forEach(brand => {
@@ -182,7 +165,6 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 }
 
-// Call after displaying dashboard
 updateTopBrands();
 
 });
